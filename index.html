@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculator</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:rgb(156, 9, 134);
+        }
+
+        .calculator{
+            background:skyblue;
+            padding:15px;
+            border-radius:15px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        #display{
+            width:100%;
+            height:60px;
+            border:2px solid #ddd;
+            border-radius:10px;
+            font-size:30px;
+            text-align:right;
+            padding:10px;
+            margin-bottom:10px;
+        }
+
+        .buttons{
+            display:grid;
+            grid-template-columns:repeat(4,90px);
+            gap:8px;
+        }
+
+        button{
+            height:60px;
+            border:none;
+            border-radius:10px;
+            font-size:22px;
+            background:black;
+            transition:.2s;
+            color: white;
+        }
+
+        button:hover{
+            transform:scale(1.05);
+        }
+
+        .ac{
+            background:red;
+            color:white;
+        }
+
+        .del{
+            background:orange;
+            color:white;
+        }
+
+        .equal{
+            background:green;
+            color:white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <input type="text" id="display" readonly>
+
+    <div class="buttons">
+        <button class="ac" onclick="clearDisplay()">AC</button>
+        <button class="del" onclick="deleteLast()">DEL</button>
+        <button onclick="add('%')">%</button>
+        <button onclick="add('/')">÷</button>
+
+        <button onclick="add('7')">7</button>
+        <button onclick="add('8')">8</button>
+        <button onclick="add('9')">9</button>
+        <button onclick="add('*')">×</button>
+
+        <button onclick="add('4')">4</button>
+        <button onclick="add('5')">5</button>
+        <button onclick="add('6')">6</button>
+        <button onclick="add('-')">−</button>
+
+        <button onclick="add('1')">1</button>
+        <button onclick="add('2')">2</button>
+        <button onclick="add('3')">3</button>
+        <button onclick="add('+')">+</button>
+
+        <button onclick="add('00')">00</button>
+        <button onclick="add('0')">0</button>
+        <button onclick="add('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+let display = document.getElementById("display");
+
+function add(value){
+    display.value += value;
+}
+
+function clearDisplay(){
+    display.value = "";
+}
+
+function deleteLast(){
+    display.value = display.value.slice(0,-1);
+}
+
+function calculate(){
+    try{
+        display.value = eval(display.value);
+    }
+    catch{
+        display.value = "Error";
+    }
+}
+</script>
+
+</body>
+</html>
